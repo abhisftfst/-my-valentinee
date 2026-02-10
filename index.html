@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wait... I have a question</title>
+    <style>
+        body {
+            background-color: #fce4ec;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+            position: relative;
+        }
+        h1 { color: #d81b60; font-size: 1.8rem; margin-bottom: 20px; }
+        .main-img { width: 100%; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .btns { display: flex; gap: 10px; justify-content: center; }
+        button {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        #yesBtn { background-color: #4caf50; color: white; font-size: 1.1rem; }
+        #noBtn { background-color: #f44336; color: white; }
+        .hidden { display: none; }
+        p { line-height: 1.6; color: #555; font-size: 1.1rem; }
+        .bouquet { font-size: 3.5rem; margin: 10px 0; }
+        
+        .personal-note {
+            background: #fff0f3;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #ff4d6d;
+            margin: 15px 0;
+            font-style: italic;
+            color: #d81b60;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .falling-heart {
+            position: fixed;
+            top: -10px;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) translateX(20px) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="valentineCard">
+        <div id="step1">
+            <img src="https://i.ibb.co/LDP7fW9/cat-gun.gif" class="main-img" alt="Cute cat">
+            <h1>Can you be my Valentine?</h1>
+            <div class="btns">
+                <button id="yesBtn" onclick="celebrate()">Yes!</button>
+                <button id="noBtn" onclick="showThreat()">No</button>
+            </div>
+        </div>
+
+        <div id="stepThreat" class="hidden">
+            <img src="https://i.ibb.co/LDP7fW9/cat-gun.gif" class="main-img" alt="Angry cat">
+            <h1 style="color: black;">Are you sure? 🔫</h1>
+            <p>I don't think you heard me correctly...</p>
+            <div class="btns">
+                <button id="yesBtn" onclick="celebrate()">Okay, YES!</button>
+            </div>
+        </div>
+
+        <div id="stepSuccess" class="hidden">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbmZ4ZTVxeXp6YnkxbmZ4ZTVxeXp6YnkxbmZ4ZTVxeXp6YnkmbXA9ZW0/KztT2c4u8mYYUiMKdJ/giphy.gif" class="main-img">
+            <h1>Thank you for saying yes! 🥰</h1>
+            
+            <div class="personal-note">
+                "You are the most amazing person I've ever met. Thank you for making my world so much brighter just by being in it. I'm so happy you said yes!"
+            </div>
+
+            <div class="bouquet">💐🌹🌷</div>
+            
+            <img src="https://i.postimg.cc/XqZdTrnX/IMG-20251109-185911-767.jpg" class="main-img" style="margin-top:10px; border: 5px solid #fce4ec;">
+        </div>
+    </div>
+
+    <script>
+        function showThreat() {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('stepThreat').classList.remove('hidden');
+        }
+
+        function celebrate() {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('stepThreat').classList.add('hidden');
+            document.getElementById('stepSuccess').classList.remove('hidden');
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('falling-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+    </script>
+</body>
+</html>
